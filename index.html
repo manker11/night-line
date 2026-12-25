@@ -1,0 +1,57 @@
+const handling=mode==='normal'?0.008:0.012;
+ car.position.x-=steer*speed*handling*dt*2;
+ car.position.x=THREE.MathUtils.clamp(car.position.x,-4.8,4.8);
+
+ car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*0.12,dt*5);
+ car.rotation.y=THREE.MathUtils.lerp(car.rotation.y,-steer*0.12,dt*4);
+
+ const movement=speed*dt*0.19;
+ distance+=movement;
+
+ for(const dash of dashes){
+  dash.position.z+=movement;
+  if(dash.position.z>20)dash.position.z-=520;
+ }
+ for(const tree of trees){
+  tree.position.z+=movement;
+  if(tree.position.z>25)tree.position.z-=520;
+ }
+ for(const other of traffic){
+  other.position.z+=movement*0.75;
+  if(other.position.z>18){
+   other.position.z=-250-Math.random()*180;
+   other.position.x=Math.random()>0.5?3.2:-3.2;
+  }
+ }
+
+ wheels.forEach(w=>w.rotation.x-=movement*0.5);
+
+ document.getElementById('speed').innerHTML=
+  Math.round(speed)+' <small>КМ/Ч</small>';
+}
+
+function animate(){
+ requestAnimationFrame(animate);
+ const dt=Math.min(clock.getDelta(),0.05);
+ update(dt);
+
+ const desiredCamera=new THREE.Vector3(
+  car.position.x*0.65,
+  5.2,
+  11.5
+ );
+ camera.position.lerp(desiredCamera,dt*3);
+ camera.lookAt(car.position.x,1,-9);
+
+ renderer.render(scene,camera);
+}
+animate();
+
+addEventListener('resize',()=>{
+ camera.aspect=innerWidth/innerHeight;
+ camera.updateProjectionMatrix();
+ renderer.setSize(innerWidth,innerHeight);
+});
+</script>
+</body>
+</html>
