@@ -286,7 +286,7 @@ function update(dt){
  const target=left?-1:right?1:0;
  steer=THREE.MathUtils.lerp(steer,target,dt*4);
  const handling=mode==='normal'?0.008:0.012;
- car.position.x-=steer*speed*handling*dt*2;
+ car.position.x+=steerspeedhandlingdt2
  car.position.x=THREE.MathUtils.clamp(car.position.x,-4.8,4.8);
 
  car.rotation.z=THREE.MathUtils.lerp(car.rotation.z,-steer*0.12,dt*5);
